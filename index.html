@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ben Cerveny</title>
+<meta name="description" content="Ben Cerveny — computation, governance, and public digital infrastructure. Amsterdam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F6F5;
+    --ink:#14202E;
+    --ink-soft:#4A5866;
+    --line:#D6DCD9;
+    --cobalt:#2B4BF2;
+    --cobalt-dim:#DDE3FD;
+    --display:'Space Grotesk',sans-serif;
+    --body:'IBM Plex Sans',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;border-radius:2px}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  /* ---------- header ---------- */
+  header{padding:32px 0}
+  .topbar{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    letter-spacing:.04em;
+  }
+  .topbar .dot{color:var(--cobalt)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:96px 0 72px;position:relative}
+  .hero h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(3rem,9vw,5.5rem);
+    letter-spacing:-0.03em;
+    line-height:1.02;
+  }
+  .hero .tagline{
+    margin-top:28px;
+    max-width:34em;
+    font-size:clamp(1.05rem,2.2vw,1.3rem);
+    color:var(--ink-soft);
+  }
+  .hero .tagline strong{color:var(--ink);font-weight:500}
+
+  /* lattice backdrop */
+  .lattice{
+    position:absolute;right:-40px;top:20px;
+    width:min(42vw,380px);height:auto;
+    opacity:.55;pointer-events:none;
+  }
+  .lattice line{stroke:var(--line);stroke-width:1}
+  .lattice circle{fill:var(--bg);stroke:var(--ink-soft);stroke-width:1.2}
+  .lattice circle.hot{stroke:var(--cobalt);fill:var(--cobalt-dim)}
+  @media (max-width:720px){.lattice{display:none}}
+
+  /* ---------- system rows ---------- */
+  .system{padding:24px 0 96px;position:relative}
+  .system-label{
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    letter-spacing:.08em;text-transform:uppercase;
+    display:flex;align-items:center;gap:14px;margin-bottom:8px;
+  }
+  .system-label::after{content:'';flex:1;height:1px;background:var(--line)}
+
+  .bus{position:relative}
+  .bus::before{
+    content:'';position:absolute;left:11px;top:36px;bottom:36px;
+    width:1px;background:var(--line);
+  }
+
+  .module{
+    display:grid;
+    grid-template-columns:24px 1fr auto;
+    gap:24px;
+    align-items:start;
+    padding:40px 0;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .module:last-child{border-bottom:none}
+
+  .node{
+    width:24px;height:24px;margin-top:10px;position:relative;z-index:1;
+  }
+  .node::before{
+    content:'';position:absolute;inset:6px;
+    border:1.5px solid var(--ink-soft);border-radius:50%;
+    background:var(--bg);
+    transition:all .25s ease;
+  }
+  .module:hover .node::before,
+  .module:focus-within .node::before{
+    border-color:var(--cobalt);
+    background:var(--cobalt);
+    box-shadow:0 0 0 6px var(--cobalt-dim);
+  }
+
+  .module h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(1.5rem,4vw,2.1rem);
+    letter-spacing:-0.015em;
+    line-height:1.15;
+    transition:color .2s ease;
+  }
+  .module:hover h2,.module:focus-within h2{color:var(--cobalt)}
+  .module .role{
+    font-family:var(--mono);font-size:13px;color:var(--cobalt);
+    letter-spacing:.05em;margin-bottom:6px;display:block;
+  }
+  .module p{
+    margin-top:10px;max-width:36em;color:var(--ink-soft);font-size:1rem;
+  }
+  .module .go{
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    margin-top:14px;white-space:nowrap;
+    transition:color .2s ease,transform .2s ease;
+  }
+  .module:hover .go,.module:focus-within .go{
+    color:var(--cobalt);transform:translateX(4px);
+  }
+  @media (max-width:640px){
+    .module{grid-template-columns:24px 1fr;}
+    .module .go{grid-column:2}
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:32px 0 48px;
+    font-family:var(--mono);font-size:13px;color:var(--ink-soft);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  footer .contact{display:flex;gap:10px;flex-wrap:wrap}
+  footer .contact a{
+    text-decoration:underline;
+    text-decoration-color:var(--line);
+    text-underline-offset:3px;
+    transition:color .2s ease,text-decoration-color .2s ease;
+  }
+  footer .contact a:hover{color:var(--cobalt);text-decoration-color:var(--cobalt)}
+  footer .sep{color:var(--line)}
+
+  /* ---------- motion ---------- */
+  .fade{opacity:0;transform:translateY(12px);animation:rise .7s ease forwards}
+  .fade.d1{animation-delay:.1s}
+  .fade.d2{animation-delay:.2s}
+  .fade.d3{animation-delay:.3s}
+  .fade.d4{animation-delay:.4s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .fade{opacity:1;transform:none;animation:none}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="topbar">
+      <span>BEN CERVENY</span>
+      <span><span class="dot">●</span>&nbsp;AMSTERDAM, NL</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <svg class="lattice" viewBox="0 0 380 340" aria-hidden="true">
+      <line x1="60" y1="60" x2="200" y2="120"/>
+      <line x1="200" y1="120" x2="320" y2="70"/>
+      <line x1="200" y1="120" x2="150" y2="240"/>
+      <line x1="150" y1="240" x2="300" y2="280"/>
+      <line x1="320" y1="70" x2="300" y2="280"/>
+      <line x1="60" y1="60" x2="150" y2="240"/>
+      <circle cx="60" cy="60" r="7"/>
+      <circle cx="200" cy="120" r="7" class="hot"/>
+      <circle cx="320" cy="70" r="7"/>
+      <circle cx="150" cy="240" r="7"/>
+      <circle cx="300" cy="280" r="7" class="hot"/>
+    </svg>
+    <h1 class="fade">Ben Cerveny</h1>
+    <p class="tagline fade d1">Working at the intersection of <strong>computation, philosophy, speculative design, and public digital infrastructure</strong> — building open systems that public institutions can hold in common.</p>
+  </section>
+
+  <section class="system">
+    <div class="system-label fade d2">Currently</div>
+    <div class="bus">
+
+      <a class="module fade d2" href="https://publiccode.net" target="_blank" rel="noopener">
+        <span class="node" aria-hidden="true"></span>
+        <div>
+          <span class="role">PRESIDENT</span>
+          <h2>Foundation for Public Code</h2>
+          <p>Helping public organizations develop and maintain software as collaborative products, by introducing a new type of nonprofit entity: the Public Product Organization.</p>
+        </div>
+        <span class="go">publiccode.net →</span>
+      </a>
+
+      <a class="module fade d3" href="https://berggruen.org/people/ben-cerveny" target="_blank" rel="noopener">
+        <span class="node" aria-hidden="true"></span>
+        <div>
+          <span class="role">SENIOR FELLOW</span>
+          <h2>Berggruen Institute</h2>
+          <p>Research on the fundamental relationship between computation and society.</p>
+        </div>
+        <span class="go">berggruen.org →</span>
+      </a>
+
+      <a class="module fade d4" href="https://spacecraft.ing" target="_blank" rel="noopener">
+        <span class="node" aria-hidden="true"></span>
+        <div>
+          <span class="role">INITIATOR</span>
+          <h2>SPACECRAFT</h2>
+          <p>An open, modular server architecture for interactive spatial applications in cultural contexts.</p>
+        </div>
+        <span class="go">spacecraft.ing →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Ben Cerveny</span>
+    <span class="contact">
+      <a href="mailto:ben@neb.me">ben@neb.me</a>
+      <span class="sep">·</span>
+      <a href="mailto:ben@publiccode.net">foundation: ben@publiccode.net</a>
+      <span class="sep">·</span>
+      <a href="https://bsky.app/profile/neb.me" target="_blank" rel="noopener">@neb.me on Bluesky</a>
+    </span>
+    <span>Amsterdam, Netherlands</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
