@@ -23,5 +23,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B gh-pages
           git add -A
-          git commit -m "Deploy site" || exit 0
+          git commit --allow-empty -m "Deploy site"
           git push -f origin gh-pages
